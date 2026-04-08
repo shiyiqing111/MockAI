@@ -1,0 +1,7 @@
+{
+  "name": "模拟面试官 - AI 智能求职助手",
+  "description": "通过 AI 分析公司背景、岗位要求与个人简历，提供个性化的面试准备建议、匹配度评估及面试问题预测。",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
