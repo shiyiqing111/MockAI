@@ -15,7 +15,8 @@ import {
 } from 'lucide-react';
 import { ResumeUpload } from './components/ResumeUpload';
 import { ResultsDisplay } from './components/ResultsDisplay';
-import { analyzeInterviewPrep, AnalysisResult } from './services/geminiService';
+import { analyzeInterviewPrep } from './services/geminiService';
+import type { AnalysisResult } from './services/geminiService';
 
 export default function App() {
   const [companyName, setCompanyName] = useState('');
@@ -60,7 +61,7 @@ export default function App() {
         return updated.slice(0, 10);
       });
     } catch (err) {
-      setError('分析失败，请稍后重试');
+      setError(err instanceof Error ? err.message : '分析失败，请稍后重试');
       console.error(err);
     } finally {
       setIsAnalyzing(false);

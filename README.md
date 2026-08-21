@@ -46,7 +46,7 @@ MockAI 是一款基于 AI 的智能面试备战工具。它能够深度分析你
 | **Tailwind CSS 4** | 样式设计 |
 | **Vite 6** | 构建工具 |
 | **Motion** | 动画效果 |
-| **Gemini AI** | 智能分析引擎 |
+| **Gotoken / MiniMax** | 智能分析引擎 |
 | **Vercel** | 部署平台 |
 
 ## 🚀 快速开始
@@ -74,11 +74,12 @@ cp .env.example .env
 编辑 `.env` 文件，填入你的配置：
 
 ```env
-GEMINI_API_KEY=your_api_key_here
-GEMINI_API_URL=https://generativelanguage.googleapis.com/v1beta
+GOTOKEN_API_KEY=sk-your-api-key
+GOTOKEN_BASE_URL=https://api.gotoken.top
+GOTOKEN_MODEL=MiniMax-M2.7-highspeed
 ```
 
-> 💡 **获取 API Key**：访问 [Google AI Studio](https://aistudio.google.com/apikey) 获取 Gemini API Key
+API Key 只由服务端读取，不会打包进浏览器。
 
 ### 启动开发服务器
 
@@ -107,7 +108,11 @@ MockAI/
 │   │   ├── ResumeUpload.tsx     # 简历上传组件
 │   │   └── ResultsDisplay.tsx   # 分析结果展示
 │   └── services/
-│       └── geminiService.ts     # Gemini AI 服务
+│       └── geminiService.ts     # 前端 API 客户端
+├── api/
+│   └── analyze.ts               # Vercel 服务端分析接口
+├── lib/
+│   └── interview-analysis.ts    # Prompt、校验与 Gotoken 调用
 ├── public/
 ├── index.html
 ├── package.json
@@ -143,8 +148,9 @@ vercel --prod
 3. 点击 "New Project"
 4. 导入你的 GitHub 仓库
 5. 配置环境变量：
-   - `GEMINI_API_KEY`: 你的 Gemini API Key
-   - `GEMINI_API_URL`: API 地址（可选）
+   - `GOTOKEN_API_KEY`: 你的 Gotoken API Key
+   - `GOTOKEN_BASE_URL`: `https://api.gotoken.top`
+   - `GOTOKEN_MODEL`: `MiniMax-M2.7-highspeed`
 6. 点击 "Deploy"
 
 ### 方式三：直接上传
@@ -156,8 +162,9 @@ vercel --prod
 
 | 变量名 | 必填 | 说明 |
 |--------|------|------|
-| `GEMINI_API_KEY` | ✅ | Gemini AI API 密钥 |
-| `GEMINI_API_URL` | ❌ | API 端点（默认使用 Google 官方） |
+| `GOTOKEN_API_KEY` | ✅ | Gotoken API 密钥（仅服务端） |
+| `GOTOKEN_BASE_URL` | ❌ | 默认 `https://api.gotoken.top` |
+| `GOTOKEN_MODEL` | ❌ | 默认 `MiniMax-M2.7-highspeed` |
 
 ## 🎨 界面预览
 
@@ -189,7 +196,7 @@ vercel --prod
 
 ## 🙏 致谢
 
-- [Google Gemini](https://ai.google.dev/) - 强大的 AI 能力
+- Gotoken / MiniMax - 面试分析模型服务
 - [Tailwind CSS](https://tailwindcss.com/) - 美观的样式
 - [Lucide](https://lucide.dev/) - 精致的图标
 - [Motion](https://motion.dev/) - 流畅的动画
